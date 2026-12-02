@@ -39,9 +39,11 @@
                     <li class="nav-item">
                         <a class="nav-link active" href="dashboard.jsp"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>
                     </li>
+                    <% if ("Admin".equalsIgnoreCase(role) || "Manager".equalsIgnoreCase(role)) { %>
                     <li class="nav-item">
                         <a class="nav-link" href="vehicle-list.jsp"><i class="bi bi-truck me-1"></i>Vehicles</a>
                     </li>
+                    <% } %>
                     <% if ("Admin".equalsIgnoreCase(role) || "Manager".equalsIgnoreCase(role)) { %>
                     <li class="nav-item">
                         <a class="nav-link" href="driver-list.jsp"><i class="bi bi-people me-1"></i>Drivers</a>
@@ -66,9 +68,11 @@
                         <a class="nav-link" href="geofence-alerts.jsp"><i class="bi bi-exclamation-triangle me-1"></i>Alerts</a>
                     </li>
                     <% } %>
+                    <% if ("Admin".equalsIgnoreCase(role) || "Manager".equalsIgnoreCase(role)) { %>
                     <li class="nav-item">
-                        <a class="nav-link" href="mobile-tracking.jsp"><i class="bi bi-phone me-1"></i>My Tracking</a>
+                        <a class="nav-link" href="mobile-tracking.jsp"><i class="bi bi-phone me-1"></i>Location Tools</a>
                     </li>
+                    <% } %>
                     <% if ("Admin".equalsIgnoreCase(role) || "Manager".equalsIgnoreCase(role)) { %>
                     <li class="nav-item">
                         <a class="nav-link" href="fuel-logs.jsp"><i class="bi bi-fuel-pump me-1"></i>Fuel</a>
@@ -115,6 +119,7 @@
 
     <div class="container-fluid px-4 py-4">
 
+        <% if ("Admin".equalsIgnoreCase(role) || "Manager".equalsIgnoreCase(role)) { %>
         <!-- Stats Row -->
         <div class="row g-3 mb-4">
             <div class="col-sm-6 col-xl-3">
@@ -189,6 +194,7 @@
             </div>
             <% } %>
         </div>
+        <% } %>
 
         <!-- Role-Based Panels -->
         <div class="row g-3">
@@ -241,27 +247,14 @@
             </div>
             <% } %>
 
-            <!-- Driver Panel -->
-            <div class="col-md-4">
-                <div class="card border-0 shadow-sm h-100 border-start border-success border-4">
-                    <div class="card-body">
-                        <h6 class="card-title fw-bold text-success">
-                            <i class="bi bi-map-fill me-2"></i>My Assignments
-                        </h6>
-                        <p class="card-text text-muted small">View your assigned vehicle, today's route, and update your trip status.</p>
-                        <ul class="list-unstyled small text-muted mb-3">
-                            <li><i class="bi bi-check2 text-success me-1"></i>Today's Route</li>
-                            <li><i class="bi bi-check2 text-success me-1"></i>Trip Log Update</li>
-                            <li><i class="bi bi-check2 text-success me-1"></i>Report Vehicle Issue</li>
-                        </ul>
-                    </div>
-                    <div class="card-footer bg-white border-0 pb-3">
-                        <a href="mobile-tracking.jsp" class="btn btn-success btn-sm w-100">
-                            <i class="bi bi-geo-alt-fill me-1"></i>View My Route
-                        </a>
-                    </div>
+            <% if ("Driver".equalsIgnoreCase(role)) { %>
+            <div class="col-md-8">
+                <div class="alert alert-info mb-0" role="status">
+                    <h6 class="alert-heading"><i class="bi bi-info-circle me-2"></i>Driver tools are not set up yet</h6>
+                    <p class="mb-0">Ask an administrator to link your login to a driver profile. Your assigned vehicle and route will appear here when that setup is complete.</p>
                 </div>
             </div>
+            <% } %>
 
         </div>
     </div>
