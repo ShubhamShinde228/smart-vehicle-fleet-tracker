@@ -2,7 +2,6 @@ package com.fleet.dao;
 
 import com.fleet.model.TraccarPosition;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.util.ArrayList;
@@ -18,7 +17,8 @@ public class TraccarDAO {
     public List<TraccarPosition> getLatestPositions() {
         List<TraccarPosition> positions = new ArrayList<>();
 
-        String sql = "SELECT * FROM vehicle_location ORDER BY fixtime DESC";
+        String sql = "SELECT latitude, longitude, speed, `timestamp` AS fixtime " +
+                "FROM vehicle_locations ORDER BY `timestamp` DESC";
 
         try (Connection connection = getConnection();
              PreparedStatement ps = connection.prepareStatement(sql);

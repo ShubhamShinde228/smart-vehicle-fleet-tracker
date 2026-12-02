@@ -53,7 +53,7 @@ The application is built with Jakarta Servlets, JSP pages, JDBC, MySQL, Bootstra
 
 | Layer | Technology |
 | --- | --- |
-| Language | Java 17 |
+| Language | Java 25 |
 | Build Tool | Maven |
 | Packaging | WAR |
 | Web Framework | Jakarta Servlet API 6.0 and JSP API 3.1 |
@@ -128,7 +128,7 @@ The servlet and JSP APIs are marked as `provided`, which means the application s
 
 Install the following before running the project:
 
-- JDK 17 or later.
+- JDK 25.
 - Maven 3.8 or later.
 - MySQL Server 8.x.
 - Apache Tomcat 10.1 or another Jakarta Servlet 6 compatible server.

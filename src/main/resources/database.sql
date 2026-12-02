@@ -8,25 +8,29 @@ CREATE TABLE IF NOT EXISTS roles (
     role_name VARCHAR(50) NOT NULL UNIQUE
 );
 
--- Users Table
+-- Users Table (with security enhancements)
 CREATE TABLE IF NOT EXISTS users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     name VARCHAR(100) NOT NULL,
     role_id INT NOT NULL,
+    failed_login_attempts INT NOT NULL DEFAULT 0,
+    account_locked_until DATETIME DEFAULT NULL,
+    last_login DATETIME DEFAULT NULL,
     FOREIGN KEY (role_id) REFERENCES roles(id)
 );
 
 -- Insert Roles
 INSERT IGNORE INTO roles (id, role_name) VALUES (1, 'Admin'), (2, 'Manager'), (3, 'Driver');
 
--- Insert Sample Users
--- Warning: In a real world application, passwords should be hashed (e.g. BCrypt)!
-INSERT IGNORE INTO users (id, email, password, name, role_id) VALUES
-(1, 'admin@fleet.com', 'admin123', 'System Admin', 1),
-(2, 'manager@fleet.com', 'manager123', 'Fleet Manager', 2),
-(3, 'driver@fleet.com', 'driver123', 'John Doe', 3);
+-- Insert Sample Users with BCrypt hashed passwords
+-- Password for all: 'admin123', 'manager123', 'driver123' respectively
+-- BCrypt hashes generated with work factor 10
+INSERT IGNORE INTO users (id, email, password, name, role_id, failed_login_attempts, account_locked_until, last_login) VALUES
+(1, 'admin@fleet.com', '$2a$10$82kwQbpUEW7UtIQbZzkDi.Wp8E3nD8MqDnc9M3PDLzFJ9NSI6e8ha', 'System Admin', 1, 0, NULL, NULL),
+(2, 'manager@fleet.com', '$2a$10$w.YSg5wezfYrbrbZ7J6qmehWCDRg5C49GirrBHfDgtXGIl801TRAK', 'Fleet Manager', 2, 0, NULL, NULL),
+(3, 'driver@fleet.com', '$2a$10$5xJ7GXVGn/5eFD75oBFD/u8dZma57/6LXVI51zXv3drx.EmnCtCLm', 'John Doe', 3, 0, NULL, NULL);
 
 -- ═══════════════════════════════════════════════════
 -- VEHICLE MANAGEMENT MODULE

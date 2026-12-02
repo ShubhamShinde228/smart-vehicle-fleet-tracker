@@ -22,26 +22,45 @@ public class LoginServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
+
         String email = request.getParameter("email");
         String password = request.getParameter("password");
-        
-        User user = userDAO.authenticate(email, password);
-        
-        if (user != null) {
-            HttpSession session = request.getSession();
-            session.setAttribute("currentUser", user);
-            session.setAttribute("userRole", user.getRole());
-            
-            response.sendRedirect("dashboard.jsp");
-        } else {
-            request.setAttribute("errorMessage", "Invalid email or password!");
+
+        // Basic validation
+        if (email == null || email.trim().isEmpty() || password == null || password.isEmpty()) {
+            request.setAttribute("errorMessage", "Please enter both email and password.");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
+            return;
+        }
+
+        try {
+            User user = userDAO.authenticate(email.trim().toLowerCase(), password);
+
+            if (user != null) {
+                HttpSession session = request.getSession();
+                session.setAttribute("currentUser", user);
+                session.setAttribute("userRole", user.getRole());
+
+                response.sendRedirect("dashboard.jsp");
+            } else {
+                request.setAttribute("errorMessage", "Invalid email or password!");
+                request.getRequestDispatcher("login.jsp").forward(request, response);
+            }
+        } catch (SecurityException e) {
+            // Account locked or other security issue
+            request.setAttribute("errorMessage", e.getMessage());
             request.getRequestDispatcher("login.jsp").forward(request, response);
         }
     }
-    
+
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.sendRedirect("login.jsp");
+        // If already logged in, redirect to dashboard
+        HttpSession session = request.getSession(false);
+        if (session != null && session.getAttribute("currentUser") != null) {
+            response.sendRedirect("dashboard.jsp");
+        } else {
+            response.sendRedirect("login.jsp");
+        }
     }
 }

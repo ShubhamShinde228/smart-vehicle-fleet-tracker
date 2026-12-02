@@ -1,7 +1,7 @@
 # =========================
 # Stage 1: Build Application
 # =========================
-FROM maven:3.9-eclipse-temurin-17 AS builder
+FROM maven:3.9-eclipse-temurin-25 AS builder
 
 WORKDIR /app
 
@@ -17,7 +17,7 @@ RUN mvn clean package -DskipTests
 # =========================
 # Stage 2: Run with Tomcat
 # =========================
-FROM tomcat:10.1-jdk17-temurin
+FROM tomcat:10.1-jdk25-temurin
 
 # Remove default Tomcat applications
 RUN rm -rf /usr/local/tomcat/webapps/*
